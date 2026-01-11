@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChicPick - Random Hairstyle Generator</title>
+    <meta name="description" content="Struggling to choose a hairstyle? Use our free Random Hairstyle Generator for girls to discover your next look with tutorials and tips.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#d8b4fe', // Soft Purple
+                        secondary: '#f3e8ff', // Very light purple
+                        accent: '#e879f9', // Pinkish
+                        dark: '#1f2937',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'sway': 'sway 0.8s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        sway: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & Preloader */
+        body {
+            font-family: 'Lato', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader-icon {
+            font-size: 3rem;
+            color: #d8b4fe;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Tool Animation Classes */
+        .styling-active img {
+            filter: blur(4px);
+            animation: sway 0.4s ease-in-out infinite;
+        }
+
+        /* AdSense Placeholder Styles */
+        .ad-placeholder {
+            background-color: #f3f4f6;
+            border: 1px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin: 2rem 0;
+        }
+        
+        .ad-placeholder::before {
+            content: "Advertisement Space";
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <i class="fa-solid fa-scissors loader-icon"></i>
+        <p class="mt-4 text-gray-500 tracking-widest text-sm">LOADING CHICPICK</p>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fa-solid fa-wand-magic-sparkles text-accent text-2xl"></i>
+                <span class="text-2xl font-bold font-serif text-gray-900 tracking-wide">Chic<span class="text-accent">Pick</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex space-x-8 items-center font-medium text-gray-600">
+                <a href="#" class="hover:text-accent transition">Home</a>
+                <a href="#tool" class="hover:text-accent transition">Generator</a>
+                <a href="#guide" class="hover:text-accent transition">Style Guide</a>
+                <a href="#about" class="hover:text-accent transition">About</a>
+                <button class="bg-black text-white px-5 py-2 rounded-full hover:bg-gray-800 transition text-sm">Subscribe</button>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 p-4">
+            <a href="#" class="block py-2 text-gray-600 hover:text-accent">Home</a>
+            <a href="#tool" class="block py-2 text-gray-600 hover:text-accent">Generator</a>
+            <a href="#guide" class="block py-2 text-gray-600 hover:text-accent">Style Guide</a>
+            <a href="#about" class="block py-2 text-gray-600 hover:text-accent">About</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Hero / Tool Section -->
+        <section id="tool" class="bg-white py-12 md:py-20 relative overflow-hidden">
+            <!-- decorative blobs -->
+            <div class="absolute top-0 left-0 w-64 h-64 bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-70 -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-64 h-64 bg-pink-100 rounded-full mix-blend-multiply filter blur-3xl opacity-70 translate-x-1/2 translate-y-1/2"></div>
+
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="text-center mb-10">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Discover Your Next Look</h1>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Stuck in a rut? Let our random hairstyle generator pick a stunning style for you. Perfect for dates, work, or just a fresh start.</p>
+                </div>
+
+                <!-- The Tool Card -->
+                <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 flex flex-col md:flex-row min-h-[500px]">
+                    
+                    <!-- Image Area -->
+                    <div class="md:w-1/2 bg-gray-100 relative group overflow-hidden flex items-center justify-center bg-cover bg-center" id="style-image-container" style="background-image: url('https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=800&auto=format&fit=crop'); min-height: 300px;">
+                        
+                        <!-- Overlay for styling animation -->
+                        <div id="loading-overlay" class="absolute inset-0 bg-white/60 backdrop-blur-sm hidden flex-col items-center justify-center z-20">
+                            <i class="fa-solid fa-scissors text-4xl text-gray-800 animate-bounce"></i>
+                            <span class="mt-2 font-serif font-bold tracking-widest text-gray-800">STYLING...</span>
+                        </div>
+                        
+                        <!-- Credit Badge -->
+                        <div class="absolute bottom-3 right-3 bg-black/50 text-white text-xs px-2 py-1 rounded backdrop-blur-md">
+                            Source: Unsplash
+                        </div>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="md:w-1/2 p-8 flex flex-col">
+                        <div class="flex-grow">
+                            <span class="inline-block px-3 py-1 bg-secondary text-accent text-xs font-bold tracking-wider rounded-full mb-4">GIRLS STYLE</span>
+                            
+                            <h2 id="style-name" class="text-3xl font-serif font-bold text-gray-900 mb-2">The Messy Bun</h2>
+                            
+                            <p id="style-desc" class="text-gray-600 mb-6 leading-relaxed">
+                                A classic, effortless look that balances comfort with chic aesthetics. Perfect for casual outings or when you're running late but still want to look put together.
+                            </p>
+
+                            <div class="bg-gray-50 p-5 rounded-lg border border-gray-100">
+                                <h3 class="font-bold text-gray-800 mb-3 flex items-center">
+                                    <i class="fa-solid fa-list-check mr-2 text-accent"></i> How to achieve it:
+                                </h3>
+                                <ul id="style-tutorial" class="text-sm text-gray-600 space-y-2 list-disc pl-5">
+                                    <li>Gather all your hair into a high ponytail.</li>
+                                    <li>Twist the ponytail loosely around the hair tie.</li>
+                                    <li>Secure with bobby pins, leaving some strands loose.</li>
+                                    <li>Pull gently on sections to add volume.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-6 border-t border-gray-100">
+                            <button onclick="generateHairstyle()" id="generate-btn" class="w-full bg-gray-900 hover:bg-accent text-white font-bold py-4 px-6 rounded-xl shadow-lg transform transition hover:-translate-y-1 hover:shadow-2xl flex items-center justify-center group">
+                                <i class="fa-solid fa-wand-magic mr-2 group-hover:rotate-12 transition"></i>
+                                Generate New Hairstyle
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ad Placeholder 1 -->
+                <div class="max-w-4xl mx-auto h-24 ad-placeholder rounded-lg"></div>
+            </div>
+        </section>
+
+        <!-- SEO Content Article -->
+        <article class="container mx-auto px-4 py-12 max-w-3xl" id="guide">
+            
+            <div class="prose prose-lg mx-auto text-gray-700">
+                <h2 class="text-3xl font-serif font-bold text-gray-900 mb-6">Why Use a Random Hairstyle Generator?</h2>
+                <p class="mb-4">
+                    We've all been there. You stand in front of the mirror for twenty minutes, brush in hand, staring at your reflection, completely devoid of inspiration. You cycle through your usual three options: down and straight, a basic ponytail, or that same bun you've worn every day this week. This is where <strong>ChicPick</strong> comes in.
+                </p>
+                <p class="mb-6">
+                    Our Random Hairstyle Generator isn't just a toy; it's a digital stylist designed to break you out of your beauty rut. By leveraging a curated database of hundreds of trendy, classic, and avant-garde styles for girls, we help you rediscover the potential of your hair. Whether you have short bobs, medium layers, or long flowing locks, randomization forces you to consider options you might have otherwise scrolled past on social media.
+                </p>
+
+                <!-- Ad Placeholder 2 -->
+                <div class="h-64 ad-placeholder rounded-lg my-8 float-right w-full md:w-1/3 md:ml-6"></div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-8">How to Choose the Right Style for Your Face Shape</h3>
+                <p class="mb-4">
+                    While our tool generates random suggestions, adapting them to your unique features is key to mastering the look. Here is a quick guide to tweaking the generated styles:
+                </p>
+                <ul class="list-disc pl-6 mb-6 space-y-2">
+                    <li><strong>Round Faces:</strong> If the generator gives you a slicked-back look, try pulling out a few face-framing tendrils to elongate your silhouette. High volume styles like the <em>Top Knot</em> work wonders here.</li>
+                    <li><strong>Oval Faces:</strong> You are the lucky ones! Almost every randomly generated style will suit you. Experiment with the bolder suggestions like <em>Dutch Braids</em> or retro waves.</li>
+                    <li><strong>Square Faces:</strong> Softness is your friend. If you get a straight style, consider adding some waves with a curling iron to soften your jawline.</li>
+                    <li><strong>Heart Faces:</strong> Styles that add volume at the chin level, like a <em>Textured Lob</em>, balance a wider forehead perfectly.</li>
+                </ul>
+
+                <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-8">Essential Tools for Every Hairstyle</h3>
+                <p class="mb-4">
+                    To recreate the tutorials provided by our generator effectively, ensure your beauty kit is stocked with these essentials:
+                </p>
+                <ol class="list-decimal pl-6 mb-6 space-y-2">
+                    <li><strong>Texturizing Spray:</strong> Essential for the "messy" look. Clean hair is often too slippery for complex braids or buns.</li>
+                    <li><strong>Bobby Pins:</strong> Get them in a shade that matches your hair color. The goal is structure, not visibility (unless they are decorative).</li>
+                    <li><strong>Clear Elastics:</strong> For securing the ends of braids without drawing attention away from the intricate weaving.</li>
+                    <li><strong>A Good Heat Protectant:</strong> If the generated style requires a flat iron or wand, never skip this step. Healthy hair is the best foundation for any style.</li>
+                </ol>
+
+                <!-- Ad Placeholder 3 -->
+                <div class="h-24 ad-placeholder rounded-lg my-8"></div>
+
+                <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-8">The Psychology of Changing Your Hair</h3>
+                <p class="mb-4">
+                    Coco Chanel famously said, "A woman who cuts her hair is about to change her life." Even if you aren't cutting it, simply changing how you style it can boost confidence and alter your self-perception. A sleek high pony can make you feel powerful and professional, while loose boho waves might put you in a relaxed, creative mindset. 
+                </p>
+                <p class="mb-4">
+                    Use this tool as a daily ritual. Click "Generate," commit to the look, and see how it influences your day. You might find that a new hairstyle is exactly the spark you needed to feel refreshed and reinvented.
+                </p>
+                
+                <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-8">Future Updates: Boys Styles & More</h3>
+                <p>
+                    Currently, ChicPick focuses exclusively on girls' hairstyles, ranging from intricate updos to casual everyday looks. However, we are actively working on an update that will introduce a toggle switch for Men's/Boys' styles, including fades, pompadours, and man buns. Bookmark this page and check back soon for expanded features!
+                </p>
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="text-2xl font-bold font-serif tracking-wide">Chic<span class="text-accent">Pick</span></span>
+                    <p class="mt-4 text-gray-400 max-w-sm">
+                        The ultimate random hairstyle generator. Helping you find beauty in randomization. 
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-200">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Home</a></li>
+                        <li><a href="#tool" class="hover:text-white">Generator</a></li>
+                        <li><a href="#guide" class="hover:text-white">Tips & Tricks</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-gray-200">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition"><i class="fa-brands fa-pinterest"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
+                &copy; 2026 ChicPick Generator. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. DATA STORAGE (Backend Simulation) ---
+        // You can add hundreds of styles here.
+        // Use high-quality image URLs.
+        
+        const hairstyles = [
+            {
+                id: 1,
+                name: "The Classic French Braid",
+                image: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=800&auto=format&fit=crop",
+                description: "A timeless plait that keeps hair secure and stylish. Perfect for active days or elegant evenings.",
+                tutorial: [
+                    "Separate a section of hair at the crown into three equal pieces.",
+                    "Begin a standard braid, crossing right over center, then left over center.",
+                    "As you continue, add a small section of loose hair to the strand before crossing it over.",
+                    "Continue until you reach the nape of the neck and finish with a standard braid."
+                ]
+            },
+            {
+                id: 2,
+                name: "Effortless Beach Waves",
+                image: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?q=80&w=800&auto=format&fit=crop",
+                description: "Loose, textured waves that look like you just spent a day by the ocean. Casual yet glamorous.",
+                tutorial: [
+                    "Apply sea salt spray to damp hair.",
+                    "Divide hair into large sections.",
+                    "Use a curling wand to curl sections away from your face, leaving the ends straight.",
+                    "Tousle with fingers and finish with texture spray."
+                ]
+            },
+            {
+                id: 3,
+                name: "Sleek High Ponytail",
+                image: "https://images.unsplash.com/photo-1620331313174-d7ee7606e102?q=80&w=800&auto=format&fit=crop",
+                description: "A powerful, polished look that lifts the face. Great for formal events or a sharp office look.",
+                tutorial: [
+                    "Straighten your hair for a sleek base.",
+                    "Brush all hair upwards towards the crown, smoothing bumps with a fine-tooth comb.",
+                    "Secure tightly with a hair tie.",
+                    "Take a small strand from the ponytail, wrap it around the tie to hide it, and pin underneath."
+                ]
+            },
+            {
+                id: 4,
+                name: "Double Dutch Braids",
+                image: "https://images.unsplash.com/photo-1629837943564-9665675841d1?q=80&w=800&auto=format&fit=crop",
+                description: "Sporty and chic. Also known as Boxer Braids, these stay put during workouts.",
+                tutorial: [
+                    "Part hair perfectly down the middle.",
+                    "On one side, take a section at the hairline and divide into three.",
+                    "Cross strands UNDER the middle strand (reverse braid) while adding hair.",
+                    "Repeat on the other side and secure both ends."
+                ]
+            },
+            {
+                id: 5,
+                name: "Half-Up Top Knot",
+                image: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?q=80&w=800&auto=format&fit=crop",
+                description: "The best of both worlds. Keeps hair out of your face while showing off your length.",
+                tutorial: [
+                    "Section off the top third of your hair from ear to ear.",
+                    "Twist this section into a bun at the crown of your head.",
+                    "Secure with a clear elastic and bobby pins.",
+                    "Style the remaining loose hair with soft waves."
+                ]
+            },
+            {
+                id: 6,
+                name: "The Bubble Ponytail",
+                image: "https://images.unsplash.com/photo-1582095133154-139369324623?q=80&w=800&auto=format&fit=crop",
+                description: "A fun, voluminous twist on the standard pony. Resembles a chain of bubbles.",
+                tutorial: [
+                    "Put hair in a high ponytail.",
+                    "Tie another elastic about 2 inches down the ponytail.",
+                    "Gently pull at the hair between the two elastics to create a 'bubble' shape.",
+                    "Repeat down the length of the hair."
+                ]
+            },
+            {
+                id: 7,
+                name: "Side-Swept Fishtail",
+                image: "https://images.unsplash.com/photo-1492106087820-71f1a45d6b71?q=80&w=800&auto=format&fit=crop",
+                description: "Intricate and bohemian. Looks complicated but is surprisingly easy to master.",
+                tutorial: [
+                    "Pull hair to one side and divide into two large sections.",
+                    "Take a thin strand from the outside of the left section and cross it to the inside of the right.",
+                    "Take a thin strand from the outside of the right and cross to the left.",
+                    "Repeat all the way down and secure."
+                ]
+            }
+            // --- ADD MORE HAIRSTYLES HERE ---
+            // Format: { id: X, name: "", image: "", description: "", tutorial: [] }
+        ];
+
+        // --- 2. LOGIC ---
+
+        const btn = document.getElementById('generate-btn');
+        const imgContainer = document.getElementById('style-image-container');
+        const loaderOverlay = document.getElementById('loading-overlay');
+        
+        const domName = document.getElementById('style-name');
+        const domDesc = document.getElementById('style-desc');
+        const domTutorial = document.getElementById('style-tutorial');
+        const domImageContainer = document.getElementById('style-image-container'); // To change background
+
+        let isAnimating = false;
+
+        function generateHairstyle() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            // 1. UI Feedback: Disable button, show overlay
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            btn.innerText = "Styling...";
+            loaderOverlay.classList.remove('hidden');
+            loaderOverlay.classList.add('flex'); // Enable flex layout
+
+            // 2. Scroll to tool if on mobile
+            if(window.innerWidth < 768) {
+                document.getElementById('tool').scrollIntoView({behavior: 'smooth'});
+            }
+
+            // 3. Logic Delay (Simulation)
+            setTimeout(() => {
+                // Get Random Index
+                const randomIndex = Math.floor(Math.random() * hairstyles.length);
+                const style = hairstyles[randomIndex];
+
+                // Update DOM content
+                domName.textContent = style.name;
+                domDesc.textContent = style.description;
+                
+                // Update Image (Background Image)
+                domImageContainer.style.backgroundImage = `url('${style.image}')`;
+
+                // Update Tutorial List
+                domTutorial.innerHTML = ""; // Clear existing
+                style.tutorial.forEach(step => {
+                    let li = document.createElement('li');
+                    li.textContent = step;
+                    domTutorial.appendChild(li);
+                });
+
+                // 4. Remove Overlay & Animation Reset
+                loaderOverlay.classList.add('hidden');
+                loaderOverlay.classList.remove('flex');
+                
+                // Re-enable button
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.innerHTML = `<i class="fa-solid fa-wand-magic mr-2"></i> Generate New Hairstyle`;
+                
+                // Add a subtle fade-in effect to text to show it changed
+                domName.classList.add('animate-fade-in');
+                setTimeout(() => domName.classList.remove('animate-fade-in'), 500);
+
+                isAnimating = false;
+
+            }, 1200); // 1.2 second delay for effect
+        }
+
+        // --- 3. PAGE LOAD & MOBILE MENU ---
+
+        window.addEventListener('load', () => {
+            // Remove Preloader
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+    </script>
+</body>
+</html>
